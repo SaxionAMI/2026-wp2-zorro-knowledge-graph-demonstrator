@@ -17,9 +17,9 @@
   <main class="landing">
     <section class="home-intro">
       <h1>ZORRO factory demonstrator</h1>
-      <p class="lead">Research from the ZORRO project, applied to a Fischertechnik model factory.</p>
-      <p>The components below show the physical system used in this demonstrator. WP2 links the system to its ontology, knowledge graph and query tools.</p>
-      <p><a class="button" href="../work-packages/wp5.html">About the WP5 demonstrator</a> <a class="button secondary" href="../work-packages/wp2/index.html">Explore WP2 research</a></p><img class="factory-image home-factory-image" src="../../assets/images/demonstrator_1.png" alt="Fischertechnik factory demonstrator"></section>
+      <p class="lead">This website shows results of the ZORRO research project on a Fischertechnik model factory.</p>
+      <p>Below you find the modules and parts of the factory. The WP2 pages have the ontology, knowledge graph and query tools built for it.</p>
+      <p><a class="button" href="../work-packages/wp5.html">About the WP5 demonstrator</a> <a class="button secondary" href="../work-packages/wp2/index.html">WP2 research</a></p><img class="factory-image home-factory-image" src="../../assets/images/demonstrator_1.png" alt="Fischertechnik factory demonstrator"></section>
     <section>
       <h1>About project ZORRO</h1>
       <p>ZORRO is a research project funded by NWO and carried out by a multidisciplinary consortium consisting of University of Twente, Vrije Universiteit, Saxion, TNO-ESI and industrial partners ASML, Canon Production Printers, ITEC, Philips, and ThermoFisher Scientific.</p>
@@ -27,28 +27,32 @@
       <p><a href="https://zorro-project.nl/partners/">More about the partners</a></p>
       <h2>Project objectives</h2>
       <p>While intelligent diagnostics has shown successes on small components, ZORRO aims to scale up this technology to tackle the complexity of cyber-physical systems (CPS). The project focuses on four challenges:</p>
-      <div class="card-grid">
+      <div class="card-grid three">
         <article class="card">
           <h3>Reliable and resource-efficient monitoring systems</h3>
           <p>Combining process and diagnostic sensors, on-edge and off-edge computing, and virtual sensing.</p>
+          <p><a href="../work-packages/wp1.html">→ WP1 Monitoring systems</a></p>
         </article>
         <article class="card">
           <h3>Formalised knowledge in the diagnostic workflow</h3>
           <p>Enriching diagnostic systems with knowledge that is currently often tacit or handled through manual steps.</p>
+          <p><a href="../work-packages/wp2/index.html">→ WP2 Knowledge representation</a></p>
         </article>
         <article class="card">
           <h3>Accurate system-level diagnostic algorithms</h3>
           <p>Relating high-level system performance to low-level diagnostic information and understanding how failures interact and propagate.</p>
+          <p><a href="../work-packages/wp3.html">→ WP3 Diagnostic algorithms</a></p>
         </article>
         <article class="card">
           <h3>Integration in the system’s engineering life cycle</h3>
           <p>Developing diagnostic systems alongside the systems they diagnose so they can be maintained and adapted.</p>
+          <p><a href="../work-packages/wp4.html">→ WP4 Model-based systems engineering</a></p>
         </article>
       </div>
     </section>
     <section id="demonstrator">
       <h2>The demonstrator</h2>
-      <p>The Fischertechnik factory is a shared demonstrator for bringing progress from ZORRO’s work packages together. It provides a practical setting to explore the system, its components and the knowledge used to describe it.</p>
+      <p>The work packages use the Fischertechnik factory as a shared demonstrator, so their results can be shown on the same real system.</p>
 <img class="factory-image" src="../../assets/images/demonstrator_1.png" alt="Fischertechnik factory demonstrator">
 <div class="overview-page">
         <h2>Factory modules</h2>
@@ -98,8 +102,7 @@
               <h3>High-bay warehouse (HBW)</h3>
               <p>
               Stores and retrieves workpiece carriers using a rack-handling
-              mechanism and conveyor. Workpieces sit in carriers; detecting a
-              carrier does not prove that it contains a workpiece.
+              mechanism and conveyor. Workpieces sit in carriers, so a detected carrier can still be empty.
             </p>
               <details>
                 <summary>Parts</summary>
@@ -196,16 +199,13 @@
               <h3>Delivery and RFID station</h3>
               <p>
               Provides the handover area for workpieces and reads their embedded
-              tags. The local installation notes describe tags carrying colour
-              information; the knowledge graph includes an RFID Station with the
-              function “Read workpiece data”.
+              tags. In our setup the tags store the colour of the workpiece. In the knowledge graph this is the RFID Station, with the function “Read workpiece data”.
             </p>
               <details>
                 <summary>Parts</summary>
                 <p>
                 The standard manual describes input/output handling, colour
-                recognition and an NFC reader. The supplied photo shows the
-                complete local setup; no separate RFID close-up was provided.
+                recognition and an NFC reader. 
               </p>
               </details>
               <div class="actions">
@@ -231,9 +231,7 @@
           </a>
           <h3>Encoder motor</h3>
             <p>
-            Drives an axis while generating pulses used to estimate motion. In
-            this setup the PLC uses configured encoder counts; the installation
-            notes report variation in the resulting positions.
+            Drives an axis while generating pulses used to estimate motion. In our setup the PLC moves to set encoder counts, and the resulting positions vary.
           </p>
             <p class="part-location">Robot and warehouse</p>
           </article>
@@ -243,8 +241,7 @@
           </a>
           <h3>Mini motor</h3>
             <p>
-            Drives mechanisms such as conveyors and processing movements. Its
-            presence does not imply continuous position measurement.
+            Drives mechanisms such as conveyors and processing movements. Unlike the encoder motor, it does not measure its position.
           </p>
             <p class="part-location">Warehouse, processing and sorting</p>
           </article>
@@ -274,9 +271,7 @@
           </a>
           <h3>Phototransistor / light barrier</h3>
             <p>
-            Detects interruption of a light beam at a transfer point. It detects
-            presence at that point; it does not identify the workpiece or always
-            establish that a carrier is loaded.
+            Detects interruption of a light beam at a transfer point. It only detects that something is there, not which workpiece it is or whether a carrier is loaded.
           </p>
             <p class="part-location">Warehouse, processing and sorting</p>
           </article>
@@ -301,8 +296,7 @@
           </a>
           <h3>Compressor</h3>
             <p>
-            Supplies compressed air to the pneumatic circuits. The local notes
-            report no direct pressure or vacuum measurement.
+            Supplies compressed air to the pneumatic circuits. Our setup has no sensor for pressure or vacuum.
           </p>
             <p class="part-location">Robot, processing and sorting</p>
           </article>
@@ -360,8 +354,7 @@
             <p>
             The standard manual describes temperature, humidity, air pressure
             and air-quality sensing, plus a separate brightness sensor.
-            Availability and wiring in the Turck configuration are not
-            established by the supplied notes.
+            We have not confirmed whether it is connected in our Turck setup.
           </p>
             <p class="part-location">Standard factory monitoring equipment</p>
           </article>
@@ -378,7 +371,7 @@
         </article>
         <article class="card">
           <h3><a href="../work-packages/wp2/index.html">WP2 Knowledge representation</a></h3>
-          <p>WP2 makes knowledge about systems and failures explicit and reusable, helping people investigate faults in complex systems.</p>
+          <p>WP2 makes knowledge about systems and their failures explicit, so it can be reused when diagnosing faults.</p>
         </article>
         <article class="card">
           <h3><a href="../work-packages/wp3.html">WP3 Diagnostic algorithms</a></h3>
@@ -390,7 +383,7 @@
         </article>
         <article class="card">
           <h3><a href="../work-packages/wp5.html">WP5 Demonstrators</a></h3>
-          <p>WP5 brings research results together in demonstrators that can be explored and evaluated in a practical setting.</p>
+          <p>WP5 builds demonstrators that show the research results of the project on real systems.</p>
         </article>
         <article class="card">
           <h3><a href="../work-packages/wp6.html">WP6 Dissemination and technology adoption</a></h3>

@@ -74,8 +74,7 @@
           <h3>High-bay warehouse (HBW)</h3>
           <p>
               Stores and retrieves workpiece carriers using a rack-handling
-              mechanism and conveyor. Workpieces sit in carriers; detecting a
-              carrier does not prove that it contains a workpiece.
+              mechanism and conveyor. Workpieces sit in carriers, so a detected carrier can still be empty.
             </p>
           <details>
             <summary>Parts</summary>
@@ -172,16 +171,13 @@
           <h3>Delivery and RFID station</h3>
           <p>
               Provides the handover area for workpieces and reads their embedded
-              tags. The local installation notes describe tags carrying colour
-              information; the knowledge graph includes an RFID Station with the
-              function “Read workpiece data”.
+              tags. In our setup the tags store the colour of the workpiece. In the knowledge graph this is the RFID Station, with the function “Read workpiece data”.
             </p>
           <details>
             <summary>Parts</summary>
             <p>
                 The standard manual describes input/output handling, colour
-                recognition and an NFC reader. The supplied photo shows the
-                complete local setup; no separate RFID close-up was provided.
+                recognition and an NFC reader. 
               </p>
           </details>
           <div class="actions">
@@ -207,9 +203,7 @@
           </a>
           <h3>Encoder motor</h3>
         <p>
-            Drives an axis while generating pulses used to estimate motion. In
-            this setup the PLC uses configured encoder counts; the installation
-            notes report variation in the resulting positions.
+            Drives an axis while generating pulses used to estimate motion. In our setup the PLC moves to set encoder counts, and the resulting positions vary.
           </p>
         <p class="part-location">Robot and warehouse</p>
       </article>
@@ -219,8 +213,7 @@
           </a>
           <h3>Mini motor</h3>
         <p>
-            Drives mechanisms such as conveyors and processing movements. Its
-            presence does not imply continuous position measurement.
+            Drives mechanisms such as conveyors and processing movements. Unlike the encoder motor, it does not measure its position.
           </p>
         <p class="part-location">Warehouse, processing and sorting</p>
       </article>
@@ -250,9 +243,7 @@
           </a>
           <h3>Phototransistor / light barrier</h3>
         <p>
-            Detects interruption of a light beam at a transfer point. It detects
-            presence at that point; it does not identify the workpiece or always
-            establish that a carrier is loaded.
+            Detects interruption of a light beam at a transfer point. It only detects that something is there, not which workpiece it is or whether a carrier is loaded.
           </p>
         <p class="part-location">Warehouse, processing and sorting</p>
       </article>
@@ -277,8 +268,7 @@
           </a>
           <h3>Compressor</h3>
         <p>
-            Supplies compressed air to the pneumatic circuits. The local notes
-            report no direct pressure or vacuum measurement.
+            Supplies compressed air to the pneumatic circuits. Our setup has no sensor for pressure or vacuum.
           </p>
         <p class="part-location">Robot, processing and sorting</p>
       </article>
@@ -336,8 +326,7 @@
         <p>
             The standard manual describes temperature, humidity, air pressure
             and air-quality sensing, plus a separate brightness sensor.
-            Availability and wiring in the Turck configuration are not
-            established by the supplied notes.
+            We have not confirmed whether it is connected in our Turck setup.
           </p>
         <p class="part-location">Standard factory monitoring equipment</p>
       </article>
