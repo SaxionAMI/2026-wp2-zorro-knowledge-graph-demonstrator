@@ -16,7 +16,7 @@ def label(term):
 def load_ontology():
     ontology = Graph()
     for filename in ONTOLOGY_FILES:
-        ontology.parse(ROOT / filename, format='xml')
+        ontology.parse(ROOT / 'data/source' / filename, format='xml')
     return ontology
 
 
@@ -72,11 +72,11 @@ def export_webvowl(ontology, filename="ontology", title="ZORRO", iri="http://w3i
 
 def build():
     ontology = load_ontology()
-    export_webvowl(Graph().parse(ROOT / 'ZorroOntology.owl', format='xml'))
+    export_webvowl(Graph().parse(ROOT / 'data/source/ZorroOntology.owl', format='xml'))
     # The extension imports ZORRO; resolve that import from the supplied local file.
     export_webvowl(ontology, 'demo', 'Demo Extension',
                    'http://www.semanticweb.org/ontologies/2026/ZorroDemo/')
-    graph = Graph().parse(ROOT / 'WP5KG.ttl') + ontology
+    graph = Graph().parse(ROOT / 'data/source/WP5KG.ttl') + ontology
 
     def display_label(term):
         return str(next(graph.objects(term, RDFS.label), label(term)))
@@ -89,7 +89,7 @@ def build():
                              if isinstance(o, Literal)]} for t in entities]
     edges = [{'from': str(s), 'to': str(o), 'label': display_label(p), 'predicate': str(p)}
              for s, p, o in sorted(graph, key=lambda t: tuple(map(str, t))) if not isinstance(o, Literal)]
-    (ROOT / 'graph-data.json').write_text(json.dumps({'nodes': nodes, 'edges': edges, 'triples': len(graph)}, indent=2) + '\n')
+    (ROOT / 'data/browser/graph-data.json').write_text(json.dumps({'nodes': nodes, 'edges': edges, 'triples': len(graph)}, indent=2) + '\n')
 
 
 if __name__ == '__main__':

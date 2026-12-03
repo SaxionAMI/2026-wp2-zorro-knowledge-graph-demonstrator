@@ -1,0 +1,89 @@
+[
+  {
+    "name": "What are the causes for the given problem?",
+    "file": "../../queries/01-problem-causes.rq",
+    "context": {
+      "title": "Warehouse pickup fault",
+      "image": "../../assets/images/warehouse.png",
+      "alt": "High-bay warehouse",
+      "overview": "../../pages/tools/factory-components.html#warehouse",
+      "description": "This example asks for the causes linked to problem018: “Warehouse HBW fails to pick up carrier from rack”. The graph records warehouse positioning miscalibration and loose mechanical components in the drive system. The installation notes describe positioning and loose-part problems; they do not establish which cause applies to a particular incident."
+    }
+  },
+  {
+    "name": "What are all the problems and causes in the KG?",
+    "file": "../../queries/02-problems-and-causes.rq",
+    "context": {
+      "title": "Problems and causes across the factory",
+      "image": "../../assets/images/demonstrator_1.png",
+      "alt": "Complete local factory setup",
+      "overview": "../../pages/tools/factory-components.html",
+      "description": "Lists the problem–cause relationships recorded in the supplied graph. The photo provides equipment context; the results are not a live diagnosis or measured fault frequency."
+    }
+  },
+  {
+    "name": "What is the function of the given assembly?",
+    "file": "../../queries/03-assembly-functions.rq",
+    "context": {
+      "title": "RFID station function",
+      "image": "../../assets/images/demonstrator_1.png",
+      "alt": "Complete local factory setup",
+      "overview": "../../pages/tools/factory-components.html#rfid",
+      "description": "The query targets RFID_Station and returns Read_workpiece_data. Workpiece tags carry identification and colour information in the local installation notes. The image shows the whole factory; it is not a close-up of the RFID reader."
+    }
+  },
+  {
+    "name": "What are the parts in the given assembly?",
+    "file": "../../queries/04-assembly-parts.rq",
+    "context": {
+      "title": "Turck control system parts",
+      "image": "../../assets/images/demonstrator_1.png",
+      "alt": "Complete local factory setup",
+      "description": "The query targets the Turck PLC control-system assembly. It lists the HMI, analogue and digital I/O, PLC, network interface and 24 V supply recorded in the graph. The standard manual’s TXT/Raspberry Pi setup is different."
+    }
+  },
+  {
+    "name": "What are the assemblies failing via the given problem?",
+    "file": "../../queries/05-problem-assembly.rq",
+    "context": {
+      "title": "Wrong warehouse workpiece",
+      "image": "../../assets/images/warehouse.png",
+      "alt": "High-bay warehouse",
+      "overview": "../../pages/tools/factory-components.html#warehouse",
+      "description": "This example targets problem017: “Warehouse HBW picks wrong workpiece from storage”. It returns the warehouse assembly linked through zorro:failsVia. The installation notes describe incorrect colour arrangements as one real-world context; this query itself does not identify a cause."
+    }
+  },
+  {
+    "name": "What are the assemblies inside the given subsystem?",
+    "file": "../../queries/06-subsystem-assemblies.rq",
+    "context": {
+      "title": "Assemblies in Handling",
+      "image": "../../assets/images/xyz_robot.png",
+      "alt": "XYZ robot / vacuum gripper",
+      "overview": "../../pages/tools/factory-components.html#robot",
+      "description": "Lists assemblies linked to demo:Handling through demo:inSubsystem. This supplied example asks about the Handling subsystem; it does not list every assembly in the graph."
+    }
+  },
+  {
+    "name": "What are all the causes and solutions in the KG?",
+    "file": "../../queries/07-causes-and-solutions.rq",
+    "context": {
+      "title": "Recorded causes and solutions",
+      "image": "../../assets/images/demonstrator_1.png",
+      "alt": "Complete local factory setup",
+      "overview": "../../pages/tools/factory-components.html",
+      "description": "Follows zorro:hasSolution links from recorded causes to solutions. These are graph entries to inspect, not automatically verified fixes for the current machine state."
+    }
+  },
+  {
+    "name": "What is the solution for the given cause?",
+    "file": "../../queries/08-cause-solutions.rq",
+    "context": {
+      "title": "Warehouse reference position",
+      "image": "../../assets/images/warehouse.png",
+      "alt": "High-bay warehouse",
+      "overview": "../../pages/tools/factory-components.html#reference-switch",
+      "description": "The query targets cause016, labelled “Incorrect warehouse reference position”. Its linked solution is “Verify and reset reference switches”. The installation notes explain why reaching a known reference position matters."
+    }
+  }
+]

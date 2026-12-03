@@ -12,13 +12,13 @@ ROOT = Path(__file__).resolve().parents[1] / 'demonstrator'
 def ontology():
     graph = Graph()
     for filename in ('ZorroOntology.owl', 'ZorroDemo.owl'):
-        graph.parse(ROOT / filename, format='xml')
+        graph.parse(ROOT / 'data/source' / filename, format='xml')
     return graph
 
 
 def test_graph_export_includes_every_statement():
-    graph = Graph().parse(ROOT / 'WP5KG.ttl') + ontology()
-    export = json.loads((ROOT / 'graph-data.json').read_text())
+    graph = Graph().parse(ROOT / 'data/source/WP5KG.ttl') + ontology()
+    export = json.loads((ROOT / 'data/browser/graph-data.json').read_text())
     assert export['triples'] == len(graph)
     ids = {node['id'] for node in export['nodes']}
     expected = {(str(s), str(p), str(o)) for s, p, o in graph if not isinstance(o, Literal)}
@@ -28,7 +28,7 @@ def test_graph_export_includes_every_statement():
 
 
 def test_queries_preserve_document_examples_with_updated_ids():
-    with zipfile.ZipFile(ROOT / 'Example_query2.docx') as archive:
+    with zipfile.ZipFile(ROOT / 'data/source/Example_query2.docx') as archive:
         doc = ET.fromstring(archive.read('word/document.xml'))
     ns = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
     paragraphs = [''.join(t.text or '' for t in p.iter(ns + 't')).strip() for p in doc.iter(ns + 'p')]
@@ -40,21 +40,21 @@ def test_queries_preserve_document_examples_with_updated_ids():
             while '}' not in paragraphs[end]:
                 end += 1
             supplied.append(prefixes + '\n\n' + '\n'.join(paragraphs[i:end + 1]) + '\n')
-    graph = Graph().parse(ROOT / 'WP5KG.ttl')
-    examples = json.loads((ROOT / 'examples.json').read_text())
+    graph = Graph().parse(ROOT / 'data/source/WP5KG.ttl')
+    examples = json.loads((ROOT / 'data/browser/examples.json').read_text())
     assert len(examples) == len(supplied) == 8
     # The deduplicated KG renumbered these resources; retain the original questions.
     supplied[0] = supplied[0].replace('demo:problem038', 'demo:problem018')
     supplied[4] = supplied[4].replace('demo:problem037', 'demo:problem017')
     supplied[7] = supplied[7].replace('demo:cause020', 'demo:cause016')
     for example, source, count in zip(examples, supplied, [2, 49, 1, 6, 1, 1, 49, 1]):
-        text = (ROOT / example['file']).read_text()
+        text = (ROOT / 'data/browser' / example['file']).read_text()
         assert text == source
         assert len(list(graph.query(text))) == count
 
 
 def test_webvowl_export_preserves_relationships():
-    graph = Graph().parse(ROOT / 'ZorroOntology.owl', format='xml')
+    graph = Graph().parse(ROOT / 'data/source/ZorroOntology.owl', format='xml')
     export = json.loads((ROOT / 'webvowl/data/ontology.json').read_text())
     ids = {item['id']: item['iri'] for item in export['classAttribute']}
     assert {str(c) for c in graph.subjects(RDF.type, OWL.Class)} <= set(ids.values())
@@ -72,7 +72,7 @@ def test_webvowl_export_preserves_relationships():
 def test_viewer_excludes_extension_properties():
     export = json.loads((ROOT / 'webvowl/data/ontology.json').read_text())
     declared = {p['iri'] for p in export['propertyAttribute'] if 'iri' in p}
-    extension = Graph().parse(ROOT / 'ZorroDemo.owl', format='xml')
+    extension = Graph().parse(ROOT / 'data/source/ZorroDemo.owl', format='xml')
     extension_properties = {str(p) for kind in (OWL.ObjectProperty, OWL.DatatypeProperty)
                             for p in extension.subjects(RDF.type, kind)}
     assert declared.isdisjoint(extension_properties)
@@ -98,7 +98,7 @@ def test_demo_view_resolves_imported_upper_ontology():
 
 
 def test_renumbered_examples_keep_original_problem_and_cause_meaning():
-    graph = Graph().parse(ROOT / 'WP5KG.ttl')
+    graph = Graph().parse(ROOT / 'data/source/WP5KG.ttl')
     demo = Namespace('http://www.semanticweb.org/ontologies/2026/ZorroDemo/')
     assert str(graph.value(demo.problem018, RDFS.label)) == 'Warehouse HBW fails to pick up carrier from rack'
     assert str(graph.value(demo.problem017, RDFS.label)) == 'Warehouse HBW picks wrong workpiece from storage'

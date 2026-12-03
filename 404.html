@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · ZORRO</title>
+<script>
+// GitHub Pages shows this file for unknown URLs. Old demonstrator addresses
+// (from before pages moved into demonstrator/pages/) are forwarded here,
+// keeping ?pi=true and other parameters.
+(function () {
+  var moved = {
+    'builder.html': 'pages/tools/query-builder.html',
+    'capella.html': 'pages/tools/capella-model.html',
+    'graph.html': 'pages/tools/knowledge-graph.html',
+    'ontology.html': 'pages/tools/ontology.html',
+    'overview.html': 'pages/tools/factory-components.html',
+    'query.html': 'pages/tools/sparql-queries.html',
+    'tools.html': 'pages/work-packages/wp2/index.html',
+    'wp1.html': 'pages/work-packages/wp1.html',
+    'wp2.html': 'pages/work-packages/wp2/index.html',
+    'wp2-tools.html': 'pages/work-packages/wp2/index.html',
+    'wp2-vu.html': 'pages/work-packages/wp2/vu.html',
+    'wp2-ut.html': 'pages/work-packages/wp2/university-of-twente.html',
+    'wp2-ut-publications.html': 'pages/work-packages/wp2/university-of-twente.html#publications',
+    'wp3.html': 'pages/work-packages/wp3.html',
+    'wp4.html': 'pages/work-packages/wp4.html',
+    'wp5.html': 'pages/work-packages/wp5.html',
+    'wp6.html': 'pages/work-packages/wp6.html',
+    'wp7.html': 'pages/work-packages/wp7.html'
+  };
+  var m = location.pathname.match(/^(.*\/demonstrator\/)([^\/]+\.html)$/);
+  if (!m || !moved[m[2]]) return;
+  var target = moved[m[2]].split('#');
+  location.replace(m[1] + target[0] + location.search + (location.hash || (target[1] ? '#' + target[1] : '')));
+})();
+</script></head>
+<body><h1>Page not found</h1><p><a href="demonstrator/index.html">Go to the ZORRO demonstrator</a></p></body></html>
