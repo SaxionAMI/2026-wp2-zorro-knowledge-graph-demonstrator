@@ -3,7 +3,7 @@
 From the repository root, run:
 
 ```sh
-python3 -m http.server 8000
+python3 demonstrator/serve.py
 ```
 
 Open http://localhost:8000/demonstrator/ (the repository root redirects there). The home page is at demonstrator/pages/home/index.html.

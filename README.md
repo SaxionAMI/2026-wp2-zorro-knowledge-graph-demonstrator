@@ -13,7 +13,7 @@ Everything lives in [`demonstrator/`](demonstrator/):
 ## Quick start
 
 ```sh
-python3 -m http.server 8000
+python3 demonstrator/serve.py
 ```
 
 Open <http://localhost:8000/demonstrator/>. Add `?pi=true` for the touchscreen mode.

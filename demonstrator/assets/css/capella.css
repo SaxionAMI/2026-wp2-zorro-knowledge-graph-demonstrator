@@ -29,7 +29,6 @@ header {
 .capella-citation {
   flex: 0 0 auto;
   padding: 8px 24px;
-  border-top: 1px solid var(--border);
   background: #fff;
 }
 

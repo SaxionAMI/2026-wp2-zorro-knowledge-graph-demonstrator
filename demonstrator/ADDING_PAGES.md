@@ -93,7 +93,7 @@ The current page is highlighted automatically.
 ## Step 4: Check it
 
 ```sh
-python3 -m http.server 8000        # from the repository root
+python3 demonstrator/serve.py       # from the repository root
 ```
 
 Open <http://localhost:8000/demonstrator/>, click through to your page and check:

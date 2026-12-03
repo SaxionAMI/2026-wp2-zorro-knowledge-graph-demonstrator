@@ -27,6 +27,7 @@ demonstrator/
 ├── capella-model/             # Capella source model
 ├── capella-export/            # Generated Capella SVG/XHTML (keep together)
 ├── build_data.py              # Regenerates data/browser and webvowl/data
+├── serve.py                   # Local web server without browser caching
 └── KG_construction.py         # Original research script, not used by the site
 ```
 
@@ -66,5 +67,5 @@ Capella export (`test_capella_export.py`). GitHub runs them on every push
 
 Before the reorganisation, pages lived directly in `demonstrator/` (e.g. `demonstrator/wp2.html`).
 On GitHub Pages, the repository-root `404.html` forwards those old addresses to the new
-pages, keeping `?pi=true`. The local `python3 -m http.server` does not use 404.html.
+pages, keeping `?pi=true`. The local server (`serve.py`) does not use 404.html.
 Keep `.nojekyll` at the repository root.
