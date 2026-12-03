@@ -5,7 +5,16 @@
 }
 
 .landing section {
-  padding:24px 0;
+  padding:0;
+}
+
+/* Space between sections (there are no divider lines). */
+.landing section + section {
+  margin-top:44px;
+}
+
+.landing section > h2:first-child {
+  margin-top:0;
 }
 
 .landing h1 {
@@ -233,8 +242,18 @@ a.card h3 {
   grid-template-columns:repeat(3,minmax(0,1fr));
 }
 
+.card > :first-child {
+  margin-top:0;
+}
+
 .card > :last-child {
   margin-bottom:0;
+}
+
+/* Inside link cards margins add up instead of overlapping, so keep them small. */
+a.card > * {
+  margin-top:0;
+  margin-bottom:12px;
 }
 
 .card h4 {
