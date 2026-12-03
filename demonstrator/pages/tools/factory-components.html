@@ -1,21 +1,22 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <script>if(new URLSearchParams(location.search).get("pi")==="true"){document.querySelector('meta[name="viewport"]').setAttribute("content","width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no")}</script>
-    <title>Demonstrator · ZORRO</title>
-    <link rel="stylesheet" href="../../assets/css/style.css?v=10" />
-  <script src="../../assets/js/pi-mode.js"></script><script src="../../assets/js/site-nav.js"></script></head>
-  <body>
-    <header>
-      <a class="brand" href="../home/index.html">ZORRO</a>
-      <nav aria-label="Main navigation" data-site-nav></nav>
-    </header>
-    <main class="overview-page">
-      <h1>Fischertechnik demonstrator</h1>
-      <div class="factory-intro">
-        <figure>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demonstrator · ZORRO</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script src="../../assets/js/pi-mode.js"></script>
+  <script src="../../assets/js/site-nav.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand-logo" href="../home/index.html"><img class="logo" src="../../assets/images/zorro-logo.png" alt="ZORRO home"></a>
+    <nav aria-label="Main navigation" data-site-nav></nav>
+  </header>
+  <main class="overview-page">
+    <h1>Fischertechnik demonstrator</h1>
+    <div class="factory-intro">
+      <figure>
           <a href="../../assets/images/demonstrator_1.png">
             <img
               src="../../assets/images/demonstrator_1.png"
@@ -25,10 +26,10 @@
             />
           </a>
         </figure>
-      </div>
-      <h2>Modules</h2>
-      <div class="module-grid">
-        <article id="robot" class="panel module-card">
+    </div>
+    <h2>Modules</h2>
+    <div class="module-grid">
+      <article id="robot" class="panel module-card">
           <a href="../../assets/images/xyz_robot.png">
             <img
               loading="lazy"
@@ -37,22 +38,21 @@
             />
           </a>
           <div>
-            <h3>XYZ robot / vacuum gripper (VGR)</h3>
-            <p>
+          <h3>XYZ robot / vacuum gripper (VGR)</h3>
+          <p>
               Moves workpieces between the warehouse, delivery/RFID area and
               processing station. The three axes provide rotation, horizontal
               travel and vertical travel. A suction cup grips the workpiece.
             </p>
-            <details>
-              <summary>Parts</summary>
-              <p>
+          <details>
+            <summary>Parts</summary>
+            <p>
                 Encoder motors and reference switches position the axes. A
                 compressor, valve and coupled cylinders generate the vacuum for
                 gripping.
               </p>
-
-            </details>
-            <div class="actions">
+          </details>
+          <div class="actions">
               <a
                 class="source"
                 href="../../assets/docs/Training_Factory_Industry_40_24V-Factory_components.pdf#page=3"
@@ -60,9 +60,9 @@
                 Manual, p. 3
               </a>
             </div>
-          </div>
-        </article>
-        <article id="warehouse" class="panel module-card">
+        </div>
+      </article>
+      <article id="warehouse" class="panel module-card">
           <a href="../../assets/images/warehouse.png">
             <img
               loading="lazy"
@@ -71,21 +71,21 @@
             />
           </a>
           <div>
-            <h3>High-bay warehouse (HBW)</h3>
-            <p>
+          <h3>High-bay warehouse (HBW)</h3>
+          <p>
               Stores and retrieves workpiece carriers using a rack-handling
               mechanism and conveyor. Workpieces sit in carriers; detecting a
               carrier does not prove that it contains a workpiece.
             </p>
-            <details>
-              <summary>Parts</summary>
-              <p>
+          <details>
+            <summary>Parts</summary>
+            <p>
                 Encoder and mini motors drive handling and transport. Buttons
                 act as reference switches; phototransistors detect objects at
                 transfer points.
               </p>
-            </details>
-            <div class="actions">
+          </details>
+          <div class="actions">
               <a
                 class="source"
                 href="../../assets/docs/Training_Factory_Industry_40_24V-Factory_components.pdf#page=4"
@@ -93,9 +93,9 @@
                 Manual, p. 4
               </a>
             </div>
-          </div>
-        </article>
-        <article id="processing" class="panel module-card">
+        </div>
+      </article>
+      <article id="processing" class="panel module-card">
           <a href="../../assets/images/multi_processing_station.png">
             <img
               loading="lazy"
@@ -104,21 +104,21 @@
             />
           </a>
           <div>
-            <h3>Multi-processing station (MPO)</h3>
-            <p>
+          <h3>Multi-processing station (MPO)</h3>
+          <p>
               Simulates processing with a furnace, transfer gripper, rotary
               table, milling stage and conveyor. A pneumatic ejector transfers
               the workpiece to the outgoing conveyor.
             </p>
-            <details>
-              <summary>Parts</summary>
-              <p>
+          <details>
+            <summary>Parts</summary>
+            <p>
                 Light barriers detect transfers. Motors drive the slide, rotary
                 table and conveyor; pneumatic components operate the gripper and
                 ejector.
               </p>
-            </details>
-            <div class="actions">
+          </details>
+          <div class="actions">
               <a
                 class="source"
                 href="../../assets/docs/Training_Factory_Industry_40_24V-Factory_components.pdf#page=5"
@@ -126,9 +126,9 @@
                 Manual, p. 5
               </a>
             </div>
-          </div>
-        </article>
-        <article id="sorting" class="panel module-card">
+        </div>
+      </article>
+      <article id="sorting" class="panel module-card">
           <a href="../../assets/images/sorting_line.png">
             <img
               loading="lazy"
@@ -137,20 +137,20 @@
             />
           </a>
           <div>
-            <h3>Sorting line (SLD)</h3>
-            <p>
+          <h3>Sorting line (SLD)</h3>
+          <p>
               Moves workpieces past a colour sensor and uses pneumatic ejectors
               to separate them into three chutes. Light barriers monitor passage
               and storage locations.
             </p>
-            <details>
-              <summary>Parts</summary>
-              <p>
+          <details>
+            <summary>Parts</summary>
+            <p>
                 A motor drives the belt. Pulse sensing relates ejection to belt
                 movement. Solenoid valves control the cylinders.
               </p>
-            </details>
-            <div class="actions">
+          </details>
+          <div class="actions">
               <a
                 class="source"
                 href="../../assets/docs/Training_Factory_Industry_40_24V-Factory_components.pdf#page=6"
@@ -158,9 +158,9 @@
                 Manual, p. 6
               </a>
             </div>
-          </div>
-        </article>
-        <article id="rfid" class="panel module-card">
+        </div>
+      </article>
+      <article id="rfid" class="panel module-card">
           <a href="../../assets/images/demonstrator_1.png">
             <img
               loading="lazy"
@@ -169,22 +169,22 @@
             />
           </a>
           <div>
-            <h3>Delivery and RFID station</h3>
-            <p>
+          <h3>Delivery and RFID station</h3>
+          <p>
               Provides the handover area for workpieces and reads their embedded
               tags. The local installation notes describe tags carrying colour
               information; the knowledge graph includes an RFID Station with the
               function “Read workpiece data”.
             </p>
-            <details>
-              <summary>Parts</summary>
-              <p>
+          <details>
+            <summary>Parts</summary>
+            <p>
                 The standard manual describes input/output handling, colour
                 recognition and an NFC reader. The supplied photo shows the
                 complete local setup; no separate RFID close-up was provided.
               </p>
-            </details>
-            <div class="actions">
+          </details>
+          <div class="actions">
               <a
                 class="source"
                 href="../../assets/docs/Training_Factory_Industry_40_24V-Factory_components.pdf#page=9"
@@ -192,12 +192,12 @@
                 Manual, p. 9
               </a>
             </div>
-          </div>
-        </article>
-      </div>
-      <h2 id="parts">Parts and sensors</h2>
-      <div class="parts-grid">
-        <article class="panel part-card" id="encoder-motor">
+        </div>
+      </article>
+    </div>
+    <h2 id="parts">Parts and sensors</h2>
+    <div class="parts-grid">
+      <article class="panel part-card" id="encoder-motor">
           <a href="../../assets/images/encoder_motor.png">
             <img
               loading="lazy"
@@ -206,25 +206,25 @@
             />
           </a>
           <h3>Encoder motor</h3>
-          <p>
+        <p>
             Drives an axis while generating pulses used to estimate motion. In
             this setup the PLC uses configured encoder counts; the installation
             notes report variation in the resulting positions.
           </p>
-          <p class="part-location">Robot and warehouse</p>
-        </article>
-        <article class="panel part-card" id="mini-motor">
+        <p class="part-location">Robot and warehouse</p>
+      </article>
+      <article class="panel part-card" id="mini-motor">
           <a href="../../assets/images/mini_motor.png">
             <img loading="lazy" src="../../assets/images/mini_motor.png" alt="Mini motor" />
           </a>
           <h3>Mini motor</h3>
-          <p>
+        <p>
             Drives mechanisms such as conveyors and processing movements. Its
             presence does not imply continuous position measurement.
           </p>
-          <p class="part-location">Warehouse, processing and sorting</p>
-        </article>
-        <article class="panel part-card" id="reference-switch">
+        <p class="part-location">Warehouse, processing and sorting</p>
+      </article>
+      <article class="panel part-card" id="reference-switch">
           <a href="../../assets/images/button.png">
             <img
               loading="lazy"
@@ -233,14 +233,14 @@
             />
           </a>
           <h3>Button / reference switch</h3>
-          <p>
+        <p>
             Signals that a moving part has reached a reference position. A
             missed switch can leave the controller without the expected
             reference signal.
           </p>
-          <p class="part-location">Robot and moving modules</p>
-        </article>
-        <article class="panel part-card" id="phototransistor">
+        <p class="part-location">Robot and moving modules</p>
+      </article>
+      <article class="panel part-card" id="phototransistor">
           <a href="../../assets/images/photo_transistor.png">
             <img
               loading="lazy"
@@ -249,14 +249,14 @@
             />
           </a>
           <h3>Phototransistor / light barrier</h3>
-          <p>
+        <p>
             Detects interruption of a light beam at a transfer point. It detects
             presence at that point; it does not identify the workpiece or always
             establish that a carrier is loaded.
           </p>
-          <p class="part-location">Warehouse, processing and sorting</p>
-        </article>
-        <article class="panel part-card" id="colour-sensor">
+        <p class="part-location">Warehouse, processing and sorting</p>
+      </article>
+      <article class="panel part-card" id="colour-sensor">
           <a href="../../assets/images/color_sensor.jpg">
             <img
               loading="lazy"
@@ -265,24 +265,24 @@
             />
           </a>
           <h3>Colour sensor</h3>
-          <p>
+        <p>
             Classifies reflected light using thresholds. Distance, alignment,
             lighting and surface condition affect its readings.
           </p>
-          <p class="part-location">Sorting and input/output station</p>
-        </article>
-        <article class="panel part-card" id="compressor">
+        <p class="part-location">Sorting and input/output station</p>
+      </article>
+      <article class="panel part-card" id="compressor">
           <a href="../../assets/images/compressor.png">
             <img loading="lazy" src="../../assets/images/compressor.png" alt="Compressor" />
           </a>
           <h3>Compressor</h3>
-          <p>
+        <p>
             Supplies compressed air to the pneumatic circuits. The local notes
             report no direct pressure or vacuum measurement.
           </p>
-          <p class="part-location">Robot, processing and sorting</p>
-        </article>
-        <article class="panel part-card" id="valve">
+        <p class="part-location">Robot, processing and sorting</p>
+      </article>
+      <article class="panel part-card" id="valve">
           <a href="../../assets/images/solenoid-valve.png">
             <img
               loading="lazy"
@@ -291,13 +291,13 @@
             />
           </a>
           <h3>Solenoid valve</h3>
-          <p>
+        <p>
             Electrically switches the pneumatic air path to operate cylinders or
             the vacuum mechanism.
           </p>
-          <p class="part-location">Pneumatic circuits</p>
-        </article>
-        <article class="panel part-card" id="cylinder">
+        <p class="part-location">Pneumatic circuits</p>
+      </article>
+      <article class="panel part-card" id="cylinder">
           <a href="../../assets/images/cylinder.png">
             <img
               loading="lazy"
@@ -306,25 +306,25 @@
             />
           </a>
           <h3>Pneumatic cylinder</h3>
-          <p>
+        <p>
             Converts air pressure into motion, for example for an ejector.
             Coupled cylinders are also used in the robot’s vacuum-generation
             mechanism.
           </p>
-          <p class="part-location">Robot, processing and sorting</p>
-        </article>
-        <article class="panel part-card" id="suction">
+        <p class="part-location">Robot, processing and sorting</p>
+      </article>
+      <article class="panel part-card" id="suction">
           <a href="../../assets/images/suction.png">
             <img loading="lazy" src="../../assets/images/suction.png" alt="Suction cup" />
           </a>
           <h3>Suction cup</h3>
-          <p>
+        <p>
             Holds a workpiece when a vacuum seal is established. Leakage or poor
             alignment can prevent a seal and lead to failed pickups.
           </p>
-          <p class="part-location">Robot and processing transfer gripper</p>
-        </article>
-        <article class="panel part-card" id="environment">
+        <p class="part-location">Robot and processing transfer gripper</p>
+      </article>
+      <article class="panel part-card" id="environment">
           <a href="../../assets/images/env_sensor.jpg">
             <img
               loading="lazy"
@@ -333,15 +333,16 @@
             />
           </a>
           <h3>Environmental sensor</h3>
-          <p>
+        <p>
             The standard manual describes temperature, humidity, air pressure
             and air-quality sensing, plus a separate brightness sensor.
             Availability and wiring in the Turck configuration are not
             established by the supplied notes.
           </p>
-          <p class="part-location">Standard factory monitoring equipment</p>
-        </article>
-      </div>
-    </main>
-  </body>
+        <p class="part-location">Standard factory monitoring equipment</p>
+      </article>
+    </div>
+  </main>
+  <footer><a href="https://zorro-project.nl/">ZORRO project website</a></footer>
+</body>
 </html>

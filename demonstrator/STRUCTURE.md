@@ -35,9 +35,20 @@ demonstrator/
 - **Menus** are defined once, in `assets/js/site-nav.js`. Pages contain only the
   placeholders `<nav aria-label="Main navigation" data-site-nav></nav>` and, optionally,
   `<nav class="vu-subnav" data-subnav="vu|ut"></nav>`.
-- **Pi mode** (`?pi=true`) is handled by `assets/js/pi-mode.js`. Every page loads it, and
-  it keeps `pi=true` on internal links.
+- **Header and footer** are the same on every page (logo, main menu, project link).
+- **Styles:** `style.css` is loaded by every page (layout, header, menus, tools, Pi mode);
+  `landing.css` adds the text-page styles (sections, cards) for home and work-package pages.
+- **Pi mode** (`?pi=true`) is handled by `assets/js/pi-mode.js`. Every page loads it in
+  `<head>`, after the viewport tag. It enlarges touch targets, disables pinch zoom and keeps
+  `pi=true` on internal links.
 - **Paths in `data/browser/examples.json`** are relative to that JSON file.
+
+## Tests
+
+`pytest` (from the repository root) runs `tests/`: broken links, images and menu entries
+(`test_links.py`), the knowledge graph and query exports (`test_demonstrator.py`) and the
+Capella export (`test_capella_export.py`). GitHub runs them on every push
+(`.github/workflows/tests.yml`).
 
 ## Page dependencies
 

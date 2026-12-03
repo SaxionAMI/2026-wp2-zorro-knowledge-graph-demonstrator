@@ -11,17 +11,15 @@
  * See demonstrator/ADDING_PAGES.md for the full guide.
  */
 (function () {
-  // Top menu, shown on every page. `style` is one of:
-  //   'nav-home'      the Home button
-  //   'nav-primary'   highlighted button (add 'nav-wp2' for the WP2 colour)
-  //   'nav-secondary' grey, less prominent link
+  // Top menu, shown on every page. Items are bold green by default;
+  // add  muted: true  to show a less prominent grey item.
   var MAIN_MENU = [
-    { label: 'Home', page: 'home/index.html', style: 'nav-primary nav-home' },
-    { label: 'WP1 · Monitoring', page: 'work-packages/wp1.html', style: 'nav-secondary' },
-    { label: 'WP2 · Knowledge & models', page: 'work-packages/wp2/index.html', style: 'nav-primary nav-wp2' },
-    { label: 'WP3 · Diagnostics', page: 'work-packages/wp3.html', style: 'nav-primary nav-wp3' },
-    { label: 'WP4 · Systems engineering', page: 'work-packages/wp4.html', style: 'nav-secondary' },
-    { label: 'WP5 · Demonstrator', page: 'work-packages/wp5.html', style: 'nav-secondary' }
+    { label: 'Home', page: 'home/index.html' },
+    { label: 'WP1 · Monitoring', page: 'work-packages/wp1.html', muted: true },
+    { label: 'WP2 · Knowledge & models', page: 'work-packages/wp2/index.html' },
+    { label: 'WP3 · Diagnostics', page: 'work-packages/wp3.html', muted: true },
+    { label: 'WP4 · Systems engineering', page: 'work-packages/wp4.html', muted: true },
+    { label: 'WP5 · Demonstrator', page: 'work-packages/wp5.html', muted: true }
   ];
 
   // Second menu bar for a group of related pages. A page picks one with
@@ -66,7 +64,7 @@
   function render() {
     document.querySelectorAll('nav[data-site-nav]').forEach(function (nav) {
       nav.textContent = '';
-      MAIN_MENU.forEach(function (item) { nav.appendChild(link(item, item.style)); });
+      MAIN_MENU.forEach(function (item) { nav.appendChild(link(item, item.muted ? 'nav-secondary' : '')); });
     });
     document.querySelectorAll('nav[data-subnav]').forEach(function (nav) {
       var menu = SUB_MENUS[nav.getAttribute('data-subnav')];

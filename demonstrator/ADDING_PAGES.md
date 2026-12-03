@@ -34,7 +34,9 @@ In your new file:
 - Change `<title>My page title · ZORRO</title>`.
 - Replace the text inside `<main>…</main>`. Each `<section>` becomes a white card.
 - Remove the line `<nav class="vu-subnav" data-subnav="vu"></nav>` if you do not want a second menu bar.
-- Leave the `<header>` alone. Its menu is filled in automatically.
+- Leave the `<header>` and `<footer>` alone. The menu is filled in automatically.
+- Keep the HTML readable: one block element (`<section>`, `<h2>`, `<p>`, `<li>`, …) per line,
+  indented with two spaces, like the existing pages.
 
 Put files where they belong:
 
@@ -43,7 +45,7 @@ Put files where they belong:
 | Images | `assets/images/` | `../../assets/images/figure.png` |
 | PDFs and other documents | `assets/docs/` | `../../assets/docs/report.pdf` |
 | Page-specific JavaScript | `assets/js/` | `<script src="../../assets/js/my-page.js"></script>` |
-| Extra styles | add to `assets/css/style.css` | (already loaded) |
+| Extra styles | add to `assets/css/landing.css` (text pages) or `style.css` (all pages) | (already loaded) |
 | RDF/OWL source data | `data/source/` | `../../data/source/WP5KG.ttl` |
 
 ## Step 3: Add it to a menu
@@ -54,10 +56,10 @@ Open `demonstrator/assets/js/site-nav.js`. Paths there are always written **from
 **Top menu (every page):** add a line to `MAIN_MENU`:
 
 ```js
-{ label: 'WP6 · My topic', page: 'work-packages/wp6.html', style: 'nav-secondary' },
+{ label: 'WP6 · My topic', page: 'work-packages/wp6.html', muted: true },
 ```
 
-`style` decides how it looks: `nav-primary` (highlighted button), `nav-secondary` (grey link).
+Leave out `muted: true` to make the item bold green, like Home and WP2.
 
 **An existing second menu bar** (e.g. the VU tools): add a line to its `links`:
 
@@ -102,6 +104,16 @@ Open <http://localhost:8000/demonstrator/>, click through to your page and check
 
 Pages must be opened through the server. Opening the file directly does not work for the tools.
 
+Then run the automatic checks from the repository root:
+
+```sh
+pip install rdflib pytest   # once
+pytest
+```
+
+`tests/test_links.py` reports any broken link, image, script or menu entry, with the
+page and the path. The same tests run on GitHub for every push (see the **Actions** tab).
+
 ## Checklist
 
 - [ ] Copied from `pages/templates/page-template.html`
@@ -110,6 +122,7 @@ Pages must be opened through the server. Opening the file directly does not work
 - [ ] Entry added in `assets/js/site-nav.js`
 - [ ] Images in `assets/images/`, not next to the page
 - [ ] Tested on the local server, with and without `?pi=true`
+- [ ] `pytest` passes
 
 ## Renaming or moving a page
 

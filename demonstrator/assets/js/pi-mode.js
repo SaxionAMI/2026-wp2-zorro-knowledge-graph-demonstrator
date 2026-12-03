@@ -13,6 +13,11 @@
   if (!piMode) return;
   document.documentElement.classList.add('pi-mode');
 
+  // Disable pinch zoom on the touchscreen. This script must be loaded in <head>
+  // after the viewport <meta> tag.
+  var viewport = document.querySelector('meta[name="viewport"]');
+  if (viewport) viewport.setAttribute('content', 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no');
+
   // Keep touchscreen mode as visitors follow links to other demonstrator pages.
   document.addEventListener('click', function (event) {
     var link = event.target.closest('a[href]');
