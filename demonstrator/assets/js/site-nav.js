@@ -15,11 +15,11 @@
   // add  muted: true  to show a less prominent grey item.
   var MAIN_MENU = [
     { label: 'Home', page: 'home/index.html' },
-    { label: 'WP1 · Monitoring', page: 'work-packages/wp1.html', muted: true },
-    { label: 'WP2 · Knowledge & models', page: 'work-packages/wp2/index.html' },
-    { label: 'WP3 · Diagnostics', page: 'work-packages/wp3.html', muted: true },
-    { label: 'WP4 · Systems engineering', page: 'work-packages/wp4.html', muted: true },
-    { label: 'WP5 · Demonstrator', page: 'work-packages/wp5.html', muted: true }
+    { label: 'WP1 Monitoring', page: 'work-packages/wp1.html', muted: true },
+    { label: 'WP2 Knowledge & models', page: 'work-packages/wp2/index.html' },
+    { label: 'WP3 Diagnostics', page: 'work-packages/wp3.html', muted: true },
+    { label: 'WP4 Systems engineering', page: 'work-packages/wp4.html', muted: true },
+    { label: 'WP5 Demonstrator', page: 'work-packages/wp5.html', muted: true }
   ];
 
   // Second menu bar for a group of related pages. A page picks one with

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Home · ZORRO</title>
+  <title>ZORRO demonstrator</title>
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/landing.css">
   <script src="../../assets/js/pi-mode.js"></script>
@@ -16,9 +16,8 @@
   </header>
   <main class="landing">
     <section class="home-intro">
-      <p class="eyebrow">ZORRO · ZERO DOWNTIME FOR CYBER-PHYSICAL SYSTEMS</p>
-      <h1>Factory demonstrator</h1>
-      <p class="lead">Explore how ZORRO research is brought together in a Fischertechnik factory demonstrator.</p>
+      <h1>ZORRO factory demonstrator</h1>
+      <p class="lead">Research from the ZORRO project, applied to a Fischertechnik model factory.</p>
       <p>The components below show the physical system used in this demonstrator. WP2 links the system to its ontology, knowledge graph and query tools.</p>
       <p><a class="button" href="../work-packages/wp5.html">About the WP5 demonstrator</a> <a class="button secondary" href="../work-packages/wp2/index.html">Explore WP2 research</a></p><img class="factory-image home-factory-image" src="../../assets/images/demonstrator_1.png" alt="Fischertechnik factory demonstrator"></section>
     <section>
@@ -28,12 +27,24 @@
       <p><a href="https://zorro-project.nl/partners/">More about the partners</a></p>
       <h2>Project objectives</h2>
       <p>While intelligent diagnostics has shown successes on small components, ZORRO aims to scale up this technology to tackle the complexity of cyber-physical systems (CPS). The project focuses on four challenges:</p>
-      <ul>
-        <li><strong>Reliable and resource-efficient monitoring systems:</strong> combining process and diagnostic sensors, on-edge and off-edge computing, and virtual sensing.</li>
-        <li><strong>Formalised knowledge in the diagnostic workflow:</strong> enriching diagnostic systems with knowledge that is currently often tacit or handled through manual steps.</li>
-        <li><strong>Accurate system-level diagnostic algorithms:</strong> relating high-level system performance to low-level diagnostic information and understanding how failures interact and propagate.</li>
-        <li><strong>Integration in the system’s engineering life cycle:</strong> developing diagnostic systems alongside the systems they diagnose so they can be maintained and adapted.</li>
-      </ul>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Reliable and resource-efficient monitoring systems</h3>
+          <p>Combining process and diagnostic sensors, on-edge and off-edge computing, and virtual sensing.</p>
+        </article>
+        <article class="card">
+          <h3>Formalised knowledge in the diagnostic workflow</h3>
+          <p>Enriching diagnostic systems with knowledge that is currently often tacit or handled through manual steps.</p>
+        </article>
+        <article class="card">
+          <h3>Accurate system-level diagnostic algorithms</h3>
+          <p>Relating high-level system performance to low-level diagnostic information and understanding how failures interact and propagate.</p>
+        </article>
+        <article class="card">
+          <h3>Integration in the system’s engineering life cycle</h3>
+          <p>Developing diagnostic systems alongside the systems they diagnose so they can be maintained and adapted.</p>
+        </article>
+      </div>
     </section>
     <section id="demonstrator">
       <h2>The demonstrator</h2>
@@ -178,7 +189,7 @@
             <img
               loading="lazy"
               src="../../assets/images/demonstrator_1.png"
-              alt="Delivery and RFID station — complete factory photo"
+              alt="Complete factory with the delivery and RFID station"
             />
           </a>
           <div>
@@ -359,16 +370,37 @@
     </section>
     <section>
       <h2>Work packages</h2>
-      <p>Select a work package to learn about its goal and related demonstrator content.</p>
-      <ul class="wp-list">
-        <li><a href="../work-packages/wp1.html">WP1: Monitoring systems</a></li>
-        <li><a href="../work-packages/wp2/index.html">WP2: Knowledge representation</a></li>
-        <li><a href="../work-packages/wp3.html">WP3: Diagnostic algorithms</a></li>
-        <li><a href="../work-packages/wp4.html">WP4: Model-based systems engineering</a></li>
-        <li><a href="../work-packages/wp5.html">WP5: Demonstrators</a></li>
-        <li><a href="../work-packages/wp6.html">WP6: Dissemination and technology adoption</a></li>
-        <li><a href="../work-packages/wp7.html">WP7: Management</a></li>
-      </ul>
+      <p>Each work package has its own page with its goal and team.</p>
+      <div class="card-grid three">
+        <article class="card">
+          <h3><a href="../work-packages/wp1.html">WP1 Monitoring systems</a></h3>
+          <p>Develop robust monitoring at hardware, software, component and system level, including monitoring of the monitoring system itself.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../work-packages/wp2/index.html">WP2 Knowledge representation</a></h3>
+          <p>WP2 makes knowledge about systems and failures explicit and reusable, helping people investigate faults in complex systems.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../work-packages/wp3.html">WP3 Diagnostic algorithms</a></h3>
+          <p>Develop diagnostic algorithms for complete cyber-physical systems in practical settings, using organisational knowledge to support diagnosis and sensor selection.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../work-packages/wp4.html">WP4 Model-based systems engineering</a></h3>
+          <p>Develop metamodels and domain-specific languages for intelligent diagnostics of cyber-physical systems.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../work-packages/wp5.html">WP5 Demonstrators</a></h3>
+          <p>WP5 brings research results together in demonstrators that can be explored and evaluated in a practical setting.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../work-packages/wp6.html">WP6 Dissemination and technology adoption</a></h3>
+          <p>Share project results with researchers and industry, and support their adoption through activities such as workshops, publications and practical guidance.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../work-packages/wp7.html">WP7 Management</a></h3>
+          <p>Coordinate the project, support decision-making and monitor progress across the work packages.</p>
+        </article>
+      </div>
     </section>
   </main>
   <footer><a href="https://zorro-project.nl/">ZORRO project website</a></footer>

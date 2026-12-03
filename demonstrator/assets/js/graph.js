@@ -33,7 +33,7 @@
       if (!schema && !search && !type) visibleIds = new Set(shownEdges.flatMap(edge => [edge.from, edge.to]));
       const nodes = data.nodes.filter(node => visibleIds.has(node.id)).map(node => ({id: node.id, label: node.label, color: colors[node.group]}));
       network.setData({nodes, edges: shownEdges.map((edge, i) => ({...edge, id: i}))});
-      $('status').textContent = `${nodes.length} / ${data.nodes.length} resources · ${shownEdges.length} / ${data.edges.length} relationships · ${data.triples} RDF statements including literal values${search || type ? ' · Matching resources and immediate neighbours' : ''}`;
+      $('status').textContent = `${nodes.length} / ${data.nodes.length} resources, ${shownEdges.length} / ${data.edges.length} relationships, ${data.triples} RDF statements including literal values${search || type ? ' (matching resources and their immediate neighbours)' : ''}`;
     }
     function inspect(id) {
       const node = byId.get(id); if (!node) return;

@@ -33,7 +33,7 @@ window.ZorroQueryRunner = ({getEngine, sources}) => {
         const quote = v => '"' + String(v).replaceAll('"', '""') + '"';
         csv = [vars, ...rows.map(row => vars.map(v => row.get(v)?.value ?? ''))].map(row => row.map(quote).join(',')).join('\r\n');
         $('download').disabled = false;
-        status(`${rows.length} results · ${((performance.now() - start) / 1000).toFixed(2)} seconds`);
+        status(`${rows.length} results in ${((performance.now() - start) / 1000).toFixed(2)} seconds`);
       } else if (result.resultType === 'boolean') {
         status(`ASK result: ${await result.execute()}`);
       } else if (result.resultType === 'quads') {

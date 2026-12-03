@@ -37,7 +37,7 @@
       $('diagram-download').href = image.src;
       $('diagram-download').download = diagram.name + '.svg';
       $('diagram-documentation').href = '../../capella-export/' + diagram.documentation;
-      $('diagram-status').textContent = `${diagram.name} · Native Capella SVG · ${diagrams.length} diagrams available`;
+      $('diagram-status').textContent = `${diagram.name} (diagram ${diagrams.indexOf(diagram) + 1} of ${diagrams.length})`;
     };
     $('diagram-select').addEventListener('change', show);
     const initial = diagrams.findIndex(diagram => diagram.name === 'OAB_OperationalArchitecture');

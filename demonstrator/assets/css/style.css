@@ -720,6 +720,11 @@ textarea[readonly] {
   }
 }
 
+/* Factory module and part cards get the same green top edge. */
+.module-card, .part-card {
+  border-top:4px solid #007e78;
+}
+
 /* Site header (logo + main menu) and footer, shared by every page. */
 .site-header {
   position:relative;

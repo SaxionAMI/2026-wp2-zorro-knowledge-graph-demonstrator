@@ -31,7 +31,7 @@ Use lowercase names with dashes, e.g. `fault-tree.html`.
 
 In your new file:
 
-- Change `<title>My page title · ZORRO</title>`.
+- Change `<title>My page title - ZORRO</title>`.
 - Replace the text inside `<main>…</main>`. Each `<section>` becomes a white card.
 - Remove the line `<nav class="vu-subnav" data-subnav="vu"></nav>` if you do not want a second menu bar.
 - Leave the `<header>` and `<footer>` alone. The menu is filled in automatically.
@@ -56,7 +56,7 @@ Open `demonstrator/assets/js/site-nav.js`. Paths there are always written **from
 **Top menu (every page):** add a line to `MAIN_MENU`:
 
 ```js
-{ label: 'WP6 · My topic', page: 'work-packages/wp6.html', muted: true },
+{ label: 'WP6 My topic', page: 'work-packages/wp6.html', muted: true },
 ```
 
 Leave out `muted: true` to make the item bold green, like Home and WP2.
