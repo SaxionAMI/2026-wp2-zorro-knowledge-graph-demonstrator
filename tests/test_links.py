@@ -12,7 +12,7 @@ from urllib.parse import unquote, urlsplit
 import pytest
 
 SITE = Path(__file__).resolve().parents[1] / 'demonstrator'
-PAGES = sorted(SITE.glob('pages/**/*.html')) + [SITE / 'index.html']
+PAGES = sorted(SITE.glob('pages/**/*.html')) + [SITE / 'index.html', SITE / 'webvowl/index.html']
 LINK_ATTRS = {'href', 'src', 'data'}
 
 
@@ -57,6 +57,9 @@ def test_page_links_exist(page):
     for link in parse(page).links:
         target = resolve(page.parent, link)
         if target is None:
+            continue
+        if SITE not in target.parents:
+            broken.append(link + '  (outside demonstrator/, so it breaks if that folder changes)')
             continue
         if not target.exists():
             broken.append(link)
